@@ -4,11 +4,13 @@ A small, deterministic Python tool that splits an answer into claims and compare
 
 ## Setup
 
-Use Python 3.10 or newer. Runtime use needs no package installation. To install the development dependency:
+Use Python 3.10 or newer. The CLI checker itself uses only the standard library. Install Streamlit to run the web app:
 
 ```sh
-python -m pip install -r requirements-dev.txt
+python -m pip install -r requirements.txt
 ```
+
+For development, install pytest separately with `python -m pip install -r requirements-dev.txt`.
 
 ## Run the CLI
 
@@ -36,6 +38,25 @@ The command prints an indented JSON array. For the direct-text example, the actu
   }
 ]
 ```
+
+## Run the web app
+
+Install the app dependency and start Streamlit locally:
+
+```sh
+python -m pip install -r requirements.txt
+python -m streamlit run app.py
+```
+
+The page includes editable reference and answer fields, example policies, verdict counts, and claim-level evidence. The command-line interface remains available as shown above.
+
+### Deploy with Streamlit Community Cloud
+
+1. Push this project to a GitHub repository.
+2. In Streamlit Community Cloud, create an app and select that repository and branch.
+3. Set the main file path to `app.py`, then deploy.
+
+The repository's `requirements.txt` installs Streamlit. This app requires no secrets or external services.
 
 ## Verdicts and matching
 
