@@ -110,7 +110,7 @@ def check_grounding(reference: str, answer: str) -> list[dict[str, str]]:
         conflict = _clear_conflict(claim, evidence)
         if conflict:
             verdict, reason = "CONTRADICTED", conflict
-        elif coverage >= 0.8 and similarity >= 0.4:
+        elif coverage == 1.0 and similarity >= 0.4:
             verdict, reason = "SUPPORTED", "The reference covers the claim's key terms and details."
         else:
             verdict, reason = "UNSUPPORTED", "The reference does not provide enough matching evidence for this claim."
